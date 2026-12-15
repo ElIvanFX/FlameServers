@@ -1,0 +1,178 @@
+<div id="update-modal" class="update-modal" aria-hidden="true">
+  <div class="update-modal__backdrop" data-close="1"></div>
+  <div class="update-modal__card" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+    <p class="update-modal__eyebrow">Actualización disponible</p>
+    <h2 id="update-modal-title">Nueva versión lista</h2>
+    <p id="update-modal-version" class="update-modal__version"></p>
+    <p id="update-modal-notes" class="update-modal__notes"></p>
+    <div class="update-modal__progress" id="update-modal-progress-wrap">
+      <div class="update-modal__progress-bar" id="update-modal-progress"></div>
+    </div>
+    <p id="update-modal-status" class="update-modal__status"></p>
+    <div class="update-modal__actions">
+      <button id="update-modal-later" class="btn btn--ghost" type="button">Más tarde</button>
+      <button id="update-modal-install" class="btn btn--primary" type="button">Actualizar ahora</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { check } from '@tauri-apps/plugin-updater';
+  import { relaunch } from '@tauri-apps/plugin-process';
+
+  const modal = document.getElementById('update-modal') as HTMLDivElement | null;
+  const versionEl = document.getElementById('update-modal-version');
+  const notesEl = document.getElementById('update-modal-notes');
+  const statusEl = document.getElementById('update-modal-status');
+  const progressWrap = document.getElementById('update-modal-progress-wrap') as HTMLDivElement | null;
+  const progressBar = document.getElementById('update-modal-progress') as HTMLDivElement | null;
+  const installBtn = document.getElementById('update-modal-install') as HTMLButtonElement | null;
+  const laterBtn = document.getElementById('update-modal-later') as HTMLButtonElement | null;
+
+  const isTauri = () => '__TAURI_INTERNALS__' in window;
+
+  function show() {
+    modal?.classList.add('is-open');
+    modal?.setAttribute('aria-hidden', 'false');
+  }
+  function hide() {
+    modal?.classList.remove('is-open');
+    modal?.setAttribute('aria-hidden', 'true');
+  }
+  function setStatus(msg: string) {
+    if (statusEl) statusEl.textContent = msg;
+  }
+
+  async function initUpdateCheck() {
+    if (!isTauri() || !modal) return;
+    try {
+      const update = await check();
+      if (!update) return;
+
+      if (versionEl) versionEl.textContent = `v${update.version}${update.currentVersion ? ` (actual: v${update.currentVersion})` : ''}`;
+      if (notesEl) notesEl.textContent = update.body?.trim() || 'Hay una nueva versión disponible.';
+      show();
+
+      laterBtn?.addEventListener('click', hide);
+      modal.querySelector('[data-close]')?.addEventListener('click', hide);
+
+      installBtn?.addEventListener('click', async () => {
+        if (!installBtn) return;
+        installBtn.disabled = true;
+        laterBtn && (laterBtn.disabled = true);
+        setStatus('Descargando actualización...');
+        if (progressWrap) progressWrap.style.display = 'block';
+        try {
+          let downloaded = 0;
+          let contentLength = 0;
+          await update.downloadAndInstall((event) => {
+            switch (event.event) {
+              case 'Started':
+                contentLength = event.data.contentLength ?? 0;
+                setStatus('Descargando...');
+                break;
+              case 'Progress':
+                downloaded += event.data.chunkLength;
+                if (contentLength > 0 && progressBar) {
+                  const pct = Math.min(100, Math.round((downloaded / contentLength) * 100));
+                  progressBar.style.width = `${pct}%`;
+                  setStatus(`Descargando... ${pct}%`);
+                }
+                break;
+              case 'Finished':
+                if (progressBar) progressBar.style.width = '100%';
+                setStatus('Instalando y reiniciando...');
+                break;
+            }
+          });
+          await relaunch();
+        } catch (err) {
+          console.error('Update failed', err);
+          setStatus('Error al actualizar. Inténtalo más tarde.');
+          installBtn.disabled = false;
+          if (laterBtn) laterBtn.disabled = false;
+        }
+      });
+    } catch (err) {
+      console.warn('Update check skipped:', err);
+    }
+  }
+
+  initUpdateCheck();
+</script>
+
+<style>
+  .update-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .update-modal.is-open { display: grid; place-items: center; }
+  .update-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 14, 0.6);
+    backdrop-filter: blur(4px);
+  }
+  .update-modal__card {
+    position: relative;
+    width: min(480px, calc(100vw - 2rem));
+    background: #17171c;
+    color: #f4f4f5;
+    border: 1px solid #2a2a33;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .update-modal__eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fb923c;
+    font-weight: 700;
+  }
+  .update-modal__card h2 { margin: 0 0 8px; font-size: 22px; }
+  .update-modal__version { margin: 0 0 10px; color: #d4d4d8; font-size: 14px; }
+  .update-modal__notes {
+    margin: 0 0 18px;
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.5;
+    max-height: 140px;
+    overflow: auto;
+    white-space: pre-wrap;
+  }
+  .update-modal__progress {
+    display: none;
+    height: 8px;
+    background: #2a2a33;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .update-modal__progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f97316, #fb923c);
+    transition: width .15s ease;
+  }
+  .update-modal__status { min-height: 1.2em; margin: 0 0 16px; font-size: 13px; color: #a1a1aa; }
+  .update-modal__actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .btn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn--ghost { background: transparent; color: #e4e4e7; border: 1px solid #3f3f46; }
+  .btn--ghost:hover:not(:disabled) { background: #27272a; }
+  .btn--primary { background: #f97316; color: #18181b; }
+  .btn--primary:hover:not(:disabled) { background: #fb923c; }
+</style>
