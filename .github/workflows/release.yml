@@ -38,15 +38,27 @@ jobs:
       - name: Install frontend dependencies
         run: pnpm install
 
-      - name: Build Tauri app
-        run: pnpm exec tauri build
+      - name: Check updater signing secret
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
+            throw 'Add the TAURI_SIGNING_PRIVATE_KEY repository secret before building updater releases.'
+          }
 
-      - name: Publish installers to GitHub Releases
-        uses: softprops/action-gh-release@v2
+      - name: Build and publish Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tag_name: v${{ github.run_number }}
-          name: FlameServers build ${{ github.run_number }}
-          body: Download the Windows installer below.
-          draft: false
+          projectPath: .
+          tauriScript: pnpm exec tauri
+          tagName: v__VERSION__-${{ github.run_number }}
+          releaseName: 'FlameServers v__VERSION__ (${{ github.run_number }})'
+          releaseBody: 'Download the Windows installer below.'
+          releaseDraft: false
           prerelease: false
-          files: src-tauri/target/release/bundle/**/*
+          includeUpdaterJson: true

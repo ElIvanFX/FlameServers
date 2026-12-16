@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Tauri updater signing key (never commit this file)
+.tauri-secrets/
+
 # macOS-specific files
 .DS_Store
 

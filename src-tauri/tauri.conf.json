@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "flameservers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.elivanfx.flameservers",
   "build": {
     "frontendDist": "../dist",
@@ -26,7 +26,7 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "createUpdaterArtifacts": false,
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -40,7 +40,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "REEMPLAZA_CON_TU_CLAVE_PUBLICA_DE_TAURI_UPDATER",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY0NTAwNDhDMzRDMjU0NTYKUldSV1ZNSTBqQVJRWkp6Zm1oWGhKT1FvUkk5Sm9TL1ZqTXNKZXJMbXFkdG5LSUJ4VEYwV2lMTi8K",
       "endpoints": [
         "https://github.com/ElIvanFX/FlameServers/releases/latest/download/latest.json"
       ],
