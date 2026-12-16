@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "flameservers",
   "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "identifier": "com.elivanfx.flameservers",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:4321",
