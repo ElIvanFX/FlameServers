@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "flameservers",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "identifier": "com.elivanfx.flameservers",
   "build": {
     "frontendDist": "../dist",
@@ -27,6 +27,9 @@
     "active": true,
     "targets": "all",
     "createUpdaterArtifacts": true,
+    "resources": {
+      "../AppData/index.js": "AppData/index.js"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
