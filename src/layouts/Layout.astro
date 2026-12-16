@@ -1,23 +1,253 @@
+---
+---
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+<html data-bs-theme="dark" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlameServers</title>
+    <link rel="stylesheet" href="/assets/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/css/bss-overrides.css" />
+    <link rel="stylesheet" href="/assets/css/Forms.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="/assets/css/styles.compiled.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  </head>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+  <body>
+    <nav class="fs-titlebar" aria-label="Barra de la aplicación">
+      <div class="fs-menus">
+        <details class="fs-menu">
+          <summary>Archivo</summary>
+          <div class="fs-menu-popover" role="menu">
+            <button type="button" role="menuitem" data-file-action="reload"><span>Recargar aplicación</span><kbd>Ctrl+R</kbd></button>
+            <div class="fs-menu-separator"></div>
+            <button type="button" role="menuitem" data-file-action="close"><span>Salir</span><kbd>Alt+F4</kbd></button>
+          </div>
+        </details>
+
+        <details class="fs-menu">
+          <summary>Edit</summary>
+          <div class="fs-menu-popover" role="menu">
+            <button type="button" role="menuitem" data-edit-action="undo"><span>Deshacer</span><kbd>Ctrl+Z</kbd></button>
+            <button type="button" role="menuitem" data-edit-action="redo"><span>Rehacer</span><kbd>Ctrl+Y</kbd></button>
+            <div class="fs-menu-separator"></div>
+            <button type="button" role="menuitem" data-edit-action="cut"><span>Cortar</span><kbd>Ctrl+X</kbd></button>
+            <button type="button" role="menuitem" data-edit-action="copy"><span>Copiar</span><kbd>Ctrl+C</kbd></button>
+            <button type="button" role="menuitem" data-edit-action="paste"><span>Pegar</span><kbd>Ctrl+V</kbd></button>
+            <button type="button" role="menuitem" data-edit-action="selectAll"><span>Seleccionar todo</span><kbd>Ctrl+A</kbd></button>
+          </div>
+        </details>
+
+        <button class="fs-menu-label" type="button" disabled>Ajustes</button>
+        <button class="fs-menu-label" type="button" disabled>Manage</button>
+        <button class="fs-menu-label fs-bot-off" type="button" disabled>Bot (Apagado)</button>
+      </div>
+
+      <span class="fs-divider fs-status-divider" aria-hidden="true"></span>
+      <div class="fs-save-status" title="Todos los cambios están guardados">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5h10l2.5 2.5v10.5H1.5v-12A1 1 0 0 1 2 1.5Zm2 0v4h7v-4M4 14.5V9h8v5.5" /></svg>
+        <span>Guardado</span>
+      </div>
+
+      <div class="fs-drag fs-spacer" data-drag></div>
+
+      <button class="fs-help" type="button" disabled>Ayuda</button>
+      <button class="fs-icon-button fs-search" type="button" aria-label="Buscar" title="Buscar">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.2" /><path d="m10 10 4 4" /></svg>
+      </button>
+
+      <div class="fs-window-controls" aria-label="Controles de ventana">
+        <button class="fs-window-button" type="button" data-window-action="minimize" aria-label="Minimizar" title="Minimizar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" /></svg>
+        </button>
+        <button class="fs-window-button" type="button" data-window-action="maximize" aria-label="Maximizar" title="Maximizar">
+          <svg class="fs-maximize-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" /></svg>
+          <svg class="fs-restore-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2.5h8.5V11M2.5 5H11v8.5H2.5z" /></svg>
+        </button>
+        <button class="fs-window-button fs-close-button" type="button" data-window-action="close" aria-label="Cerrar" title="Cerrar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" /></svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class="fs-content"><slot /></main>
+
+    <script>
+      import { getCurrentWindow } from '@tauri-apps/api/window';
+
+      const appWindow = '__TAURI_INTERNALS__' in window ? getCurrentWindow() : null;
+      const maximizeButton = document.querySelector<HTMLButtonElement>('[data-window-action="maximize"]');
+      const closeMenus = () => document.querySelectorAll<HTMLDetailsElement>('.fs-menu[open]').forEach((menu) => (menu.open = false));
+
+      async function syncMaximizeButton() {
+        if (!appWindow || !maximizeButton) return;
+        const maximized = await appWindow.isMaximized();
+        maximizeButton.classList.toggle('is-maximized', maximized);
+        maximizeButton.setAttribute('aria-label', maximized ? 'Restaurar' : 'Maximizar');
+        maximizeButton.title = maximized ? 'Restaurar' : 'Maximizar';
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('[data-window-action]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (!appWindow) return;
+          const action = button.dataset.windowAction;
+          if (action === 'minimize') await appWindow.minimize();
+          if (action === 'maximize') {
+            await appWindow.toggleMaximize();
+            await syncMaximizeButton();
+          }
+          if (action === 'close') await appWindow.close();
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-file-action]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (button.dataset.fileAction === 'reload') window.location.reload();
+          if (button.dataset.fileAction === 'close' && appWindow) await appWindow.close();
+          closeMenus();
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-edit-action]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const action = button.dataset.editAction;
+          if (action) document.execCommand(action);
+          closeMenus();
+        });
+      });
+
+      document.querySelectorAll<HTMLDetailsElement>('.fs-menu').forEach((menu) => {
+        menu.addEventListener('toggle', () => {
+          if (menu.open) document.querySelectorAll<HTMLDetailsElement>('.fs-menu[open]').forEach((other) => {
+            if (other !== menu) other.open = false;
+          });
+        });
+
+        menu.addEventListener('pointerenter', () => {
+          document.querySelectorAll<HTMLDetailsElement>('.fs-menu[open]').forEach((other) => {
+            if (other !== menu) other.open = false;
+          });
+          menu.open = true;
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('.fs-menu summary')) return;
+        closeMenus();
+      });
+
+      document.querySelector('.fs-titlebar')?.addEventListener('pointerdown', async (event) => {
+        if (appWindow && event.button === 0 && (event.target as HTMLElement).closest('[data-drag]')) {
+          await appWindow.startDragging();
+        }
+      });
+
+      document.querySelector('.fs-titlebar')?.addEventListener('dblclick', async (event) => {
+        if (appWindow && (event.target as HTMLElement).closest('[data-drag]')) {
+          await appWindow.toggleMaximize();
+          await syncMaximizeButton();
+        }
+      });
+
+      if (appWindow) {
+        void syncMaximizeButton();
+        void appWindow.onResized(() => syncMaximizeButton());
+      }
+    </script>
+
+    <style is:global>
+      :root { color-scheme: dark; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #151515; }
+      body { font-family: Inter, "Segoe UI", sans-serif; }
+
+      .fs-titlebar {
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        height: 34px;
+        width: 100%;
+        padding: 0 0 0 5px;
+        color: #c6c6c6;
+        background: linear-gradient(#181818, #101010);
+        border: 0;
+        box-shadow: none;
+        font-size: 12px;
+        line-height: 1;
+        user-select: none;
+      }
+
+      .fs-brand, .fs-menu-label, .fs-help, .fs-icon-button, .fs-window-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 25px;
+        padding: 0 7px;
+        border: 0;
+        border-radius: 3px;
+        color: inherit;
+        background: transparent;
+        font: inherit;
+        text-decoration: none;
+      }
+
+      .fs-brand { width: 25px; margin-right: 4px; cursor: grab; }
+      .fs-brand svg { width: 15px; height: 15px; fill: #aaa; }
+      .fs-divider { flex: 0 0 1px; height: 16px; margin: 0 5px; background: #363636; }
+      .fs-menus { display: flex; align-items: center; height: 100%; gap: 1px; }
+      .fs-menu { position: relative; height: 100%; display: flex; align-items: center; }
+      .fs-menu summary { list-style: none; cursor: pointer; padding: 5px 7px; border-radius: 3px; color: #c7c7c7; }
+      .fs-menu summary::-webkit-details-marker { display: none; }
+      .fs-menu summary:hover, .fs-menu[open] summary, .fs-menu-label:hover:not(:disabled), .fs-help:hover:not(:disabled), .fs-icon-button:hover { background: #353535; color: #fff; }
+      .fs-menu-label { cursor: default; color: #b9b9b9; }
+      .fs-menu-label:disabled, .fs-help:disabled { opacity: 1; }
+      .fs-bot-off { color: #8f8f8f; }
+
+      .fs-menu-popover {
+        position: absolute;
+        top: 32px;
+        left: 0;
+        width: 232px;
+        padding: 4px;
+        border: 1px solid #393939;
+        border-radius: 4px;
+        background: #202020;
+        box-shadow: 0 8px 22px #0009;
+      }
+
+      .fs-menu-popover button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 28px; padding: 0 9px; border: 0; border-radius: 3px; color: #dedede; background: transparent; text-align: left; font: inherit; font-size: 12px; cursor: pointer; }
+      .fs-menu-popover button:hover, .fs-menu-popover button:focus-visible { outline: none; color: white; background: #3b3b3b; }
+      .fs-menu-popover kbd { color: #858585; background: transparent; font: inherit; font-size: 10px; }
+      .fs-menu-separator { height: 1px; margin: 4px 5px; background: #3a3a3a; }
+      .fs-save-status { display: inline-flex; align-items: center; gap: 6px; padding: 0 7px; color: #bcbcbc; white-space: nowrap; }
+      .fs-save-status svg { width: 14px; height: 14px; fill: none; stroke: #8d8d8d; stroke-width: 1.2; }
+      .fs-spacer { flex: 1; align-self: stretch; min-width: 12px; }
+      .fs-help { margin-right: 5px; padding: 0 9px; cursor: default; }
+      .fs-icon-button { width: 30px; padding: 0; cursor: pointer; }
+      .fs-icon-button svg, .fs-window-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+      .fs-window-controls { display: flex; align-self: stretch; margin-left: 5px; margin-right: 0; }
+      .fs-window-button { width: 34px; height: 100%; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; color: #aaa; cursor: pointer; }
+      .fs-window-button:hover { color: #fff; background: #3a3a3a; }
+      .fs-close-button:hover { background: #c42b1c; }
+      .fs-restore-icon { display: none; }
+      .fs-window-button.is-maximized .fs-maximize-icon { display: none; }
+      .fs-window-button.is-maximized .fs-restore-icon { display: block; }
+      .fs-content { height: calc(100% - 34px); overflow: auto; }
+
+      @media (max-width: 760px) {
+        .fs-menu-label:nth-of-type(2), .fs-bot-off, .fs-status-divider, .fs-save-status { display: none; }
+      }
+      @media (max-width: 520px) {
+        .fs-menu-label, .fs-help { display: none; }
+        .fs-window-button { width: 30px; }
+      }
+    </style>
+
+    <script src="/assets/bootstrap/js/bootstrap.min.js" is:inline></script>
+    <script src="/assets/js/bs-init.js" is:inline></script>
+  </body>
+</html>

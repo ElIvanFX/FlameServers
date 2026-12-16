@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "flameservers",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "identifier": "com.elivanfx.flameservers",
   "build": {
     "frontendDist": "../dist",
@@ -13,8 +13,10 @@
     "windows": [
       {
         "title": "FlameHosting- Gestor de servers",
-        "width": 800,
-        "height": 600,
+        "decorations": false,
+        "width": 1070,
+        "height": 680,
+        "center": true,
         "resizable": true,
         "fullscreen": false
       }

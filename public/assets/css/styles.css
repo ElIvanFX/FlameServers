@@ -1,0 +1,150 @@
+hr {
+  height: 1px;
+  color: #43434a;
+}
+
+.card {
+  background-color: #0B0B0D !important;
+  border-color: #19191B;
+}
+
+.form-check-input {
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.form-switch .form-check-input:focus:not(:checked) {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255,255,255,0.25%29'/%3e%3c/svg%3e");
+}
+
+.form-check-input:focus {
+  box-shadow: none;
+  border-color: var(--bs-primary);
+}
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+.modal {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  cursor: alias;
+}
+
+.modal-content {
+  cursor: default;
+}
+
+.modal.fade .modal-dialog {
+  transform: scale(0.8);
+  transition: transform 0.3s ease-out;
+}
+
+.modal.fade.show .modal-dialog {
+  transform: scale(1);
+}
+
+.modal-header, .modal-footer {
+  border: none;
+}
+
+/* Sin animación para #modalCheck */
+
+#modalCheck.fade .modal-dialog, #modalCheck.fade.show .modal-dialog {
+  transform: none;
+  transition: none;
+}
+
+/* Ocultar barra de scroll pero mantener funcionalidad */
+
+#modalCheck .modal-body {
+  scrollbar-width: none;
+}
+
+/* Oculta scrollbar en Chrome, Safari, Opera y navegadores basados en WebKit */
+
+#modalCheck .modal-body::-webkit-scrollbar {
+  display: none;
+}
+
+.bs-stepper-compact {
+  font-size: 0.85rem;
+}
+
+.bs-stepper-compact .step-badge {
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Separador chevron sutil */
+
+.bs-stepper-compact .step-chevron {
+  font-size: 0.75rem;
+  opacity: 0.4;
+}
+
+.btn-close {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23dfd7ca'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+}
+
+.btn-close {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  opacity: 1;
+  border: 0;
+  border-radius: 8px;
+  filter: none;
+  background: #6f6f73 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'><path d='M3.5 3.5l9 9M12.5 3.5l-9 9'/></svg>") center / 12px no-repeat;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.btn-close:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .15);
+}
+
+/* =========================
+   SCROLL PERSONALIZADO
+========================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bs-primary, #00ff87);
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bs-primary, #00ff87) transparent;
+}
+

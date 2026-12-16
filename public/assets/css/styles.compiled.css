@@ -1,0 +1,688 @@
+.modal-content {
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  cursor: default;
+}
+
+.modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.btn-close {
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  padding: 0 !important;
+  background-color: #FF7B00 !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 0.6rem !important;
+  opacity: 1 !important;
+  border: none !important;
+  transition: background-color 0.2s ease-in-out !important;
+}
+.btn-close:hover {
+  background-color: #475569 !important;
+  opacity: 1 !important;
+}
+.btn-close:focus, .btn-close:focus-visible, .btn-close:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.btn {
+  --liquid-gradient-opacity: 0.25;
+  --liquid-gradient: linear-gradient(180deg, rgba(255, 255, 255, calc(0.15 * var(--liquid-gradient-opacity))), rgba(255, 255, 255, 0));
+  font-weight: 600;
+  background-image: var(--liquid-gradient) !important;
+  --bs-btn-padding-x: 1.20rem;
+  --glow: color-mix(in srgb, var(--bs-btn-border-color, var(--bs-btn-color)) 45%, transparent);
+  --bs-focus-ring-box-shadow: none !important;
+  --bs-btn-focus-box-shadow: none !important;
+  transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out, border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 0 0 rgba(0, 0, 0, 0), 0 20px 40px -12px rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.2);
+}
+.btn:focus, .btn:focus-visible, .btn.focus {
+  outline: none !important;
+  border-color: var(--bs-btn-border-color) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 0 0 rgba(0, 0, 0, 0), 0 20px 40px -12px rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.2) !important;
+}
+.btn:active, .btn.active, .btn.show, .btn:first-child:active {
+  outline: none !important;
+  border-color: var(--bs-btn-border-color) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 0 0 rgba(0, 0, 0, 0), 0 20px 40px -12px rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.2) !important;
+  transform: none !important;
+}
+.btn:hover {
+  outline: none !important;
+  border-color: var(--bs-btn-hover-border-color, var(--bs-btn-hover-bg)) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0), 0 0 0.85rem var(--glow), 0 20px 40px -12px rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-secondary, .btn-light {
+  --bs-btn-color: #0f172a;
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #e2e8f0;
+  --bs-btn-hover-color: #0f172a;
+  --bs-btn-hover-bg: #f8fafc;
+  --bs-btn-hover-border-color: #cbd5e1;
+  --bs-btn-active-color: #0f172a;
+  --bs-btn-active-bg: #ffffff;
+  --bs-btn-active-border-color: #e2e8f0;
+}
+
+.card {
+  --liquid-gradient-opacity: 0.25;
+  --liquid-gradient: linear-gradient(180deg, rgba(255, 255, 255, calc(0.15 * var(--liquid-gradient-opacity))), rgba(255, 255, 255, 0));
+  background-image: var(--liquid-gradient) !important;
+  position: relative;
+  --liquid-line-o: 0.2;
+  --liquid-effective-radius: var(--bs-border-radius);
+  --liquid-line-inset: 0.75rem;
+  --liquid-shine: inset 0 0 0 rgba(255, 255, 255, 0);
+  --liquid-drop: 0 0 0 rgba(0, 0, 0, 0);
+  box-shadow: var(--liquid-shine), var(--liquid-drop);
+  --liquid-l-top: 0;
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-bottom: auto;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, var(--liquid-line-o)) 50%, transparent 100%);
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, #000 50%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: 0;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) 0 0;
+  --liquid-drop: 0 20px 40px -12px rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  --liquid-effective-radius: var(--bs-card-border-radius, var(--bs-border-radius));
+}
+.card::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: var(--liquid-l-top);
+  right: var(--liquid-l-right);
+  bottom: var(--liquid-l-bottom);
+  left: var(--liquid-l-left);
+  width: var(--liquid-l-w);
+  height: var(--liquid-l-h);
+  background: var(--liquid-l-bg);
+  box-shadow: var(--liquid-l-shadow);
+  border-radius: var(--liquid-l-radius);
+  -webkit-mask-image: var(--liquid-l-mask);
+  mask-image: var(--liquid-l-mask);
+}
+
+.liquid {
+  position: relative;
+  --liquid-line-o: 0.2;
+  --liquid-effective-radius: var(--bs-border-radius);
+  --liquid-line-inset: 0.75rem;
+  --liquid-shine: inset 0 0 0 rgba(255, 255, 255, 0);
+  --liquid-drop: 0 0 0 rgba(0, 0, 0, 0);
+  box-shadow: var(--liquid-shine), var(--liquid-drop);
+  --liquid-l-top: 0;
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-bottom: auto;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, var(--liquid-line-o)) 50%, transparent 100%);
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+}
+.liquid::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: var(--liquid-l-top);
+  right: var(--liquid-l-right);
+  bottom: var(--liquid-l-bottom);
+  left: var(--liquid-l-left);
+  width: var(--liquid-l-w);
+  height: var(--liquid-l-h);
+  background: var(--liquid-l-bg);
+  box-shadow: var(--liquid-l-shadow);
+  border-radius: var(--liquid-l-radius);
+  -webkit-mask-image: var(--liquid-l-mask);
+  mask-image: var(--liquid-l-mask);
+}
+
+.liquid-top-center {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-top: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, var(--liquid-line-o)) 50%, transparent 100%);
+}
+
+.liquid-top-left {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-top: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, rgba(255, 255, 255, var(--liquid-line-o)) 0%, transparent 75%);
+}
+
+.liquid-top-right {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-top: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, transparent 25%, rgba(255, 255, 255, var(--liquid-line-o)) 100%);
+}
+
+.liquid-top-center-all {
+  --liquid-l-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, #000 50%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: 0;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) 0 0;
+}
+
+.liquid-top-left-all {
+  --liquid-l-mask: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: 0;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) 0 0;
+}
+
+.liquid-top-right-all {
+  --liquid-l-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, #000 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: 0;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: auto;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) 0 0;
+}
+
+.liquid-bottom-center-all {
+  --liquid-l-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, #000 50%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: auto;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: 0 0 calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px);
+}
+
+.liquid-bottom-left-all {
+  --liquid-l-mask: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: auto;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: 0 0 calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px);
+}
+
+.liquid-bottom-right-all {
+  --liquid-l-mask: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0%, #000 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: auto;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: 0;
+  --liquid-l-w: auto;
+  --liquid-l-h: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: 0 0 calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px);
+}
+
+.liquid-left-all {
+  --liquid-l-mask: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, #000 50%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: 0;
+  --liquid-l-right: auto;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: 0;
+  --liquid-l-w: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-h: auto;
+  --liquid-l-shadow: inset 1.5px 0 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) 0 0 calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px);
+}
+
+.liquid-right-all {
+  --liquid-l-mask: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, #000 50%, rgba(0, 0, 0, 0.4) 100%);
+  --liquid-l-bg: none;
+  --liquid-l-top: 0;
+  --liquid-l-right: 0;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: auto;
+  --liquid-l-w: calc(var(--liquid-effective-radius, var(--bs-border-radius)) * 2);
+  --liquid-l-h: auto;
+  --liquid-l-shadow: inset -1.5px 0 0 rgba(255, 255, 255, var(--liquid-line-o));
+  --liquid-l-radius: 0 calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) calc(var(--liquid-effective-radius, var(--bs-border-radius)) - 1px) 0;
+}
+
+.liquid-bottom-center {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-top: auto;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, var(--liquid-line-o)) 50%, transparent 100%);
+}
+
+.liquid-bottom-left {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-top: auto;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, rgba(255, 255, 255, var(--liquid-line-o)) 0%, transparent 75%);
+}
+
+.liquid-bottom-right {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-top: auto;
+  --liquid-l-bottom: 0;
+  --liquid-l-left: var(--liquid-line-inset);
+  --liquid-l-right: var(--liquid-line-inset);
+  --liquid-l-w: auto;
+  --liquid-l-h: 1.5px;
+  --liquid-l-bg: linear-gradient(90deg, transparent 25%, rgba(255, 255, 255, var(--liquid-line-o)) 100%);
+}
+
+.liquid-left {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-left: 0;
+  --liquid-l-right: auto;
+  --liquid-l-top: var(--liquid-line-inset);
+  --liquid-l-bottom: var(--liquid-line-inset);
+  --liquid-l-w: 1.5px;
+  --liquid-l-h: auto;
+  --liquid-l-bg: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, var(--liquid-line-o)) 50%, transparent 100%);
+}
+
+.liquid-right {
+  --liquid-l-shadow: none;
+  --liquid-l-radius: 0;
+  --liquid-l-mask: none;
+  --liquid-l-left: auto;
+  --liquid-l-right: 0;
+  --liquid-l-top: var(--liquid-line-inset);
+  --liquid-l-bottom: var(--liquid-line-inset);
+  --liquid-l-w: 1.5px;
+  --liquid-l-h: auto;
+  --liquid-l-bg: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, var(--liquid-line-o)) 50%, transparent 100%);
+}
+
+:is(.liquid-corners, .liquid-corners-top, .liquid-corners-bottom,
+.liquid-corner-top-left, .liquid-corner-top-right,
+.liquid-corner-bottom-left, .liquid-corner-bottom-right) {
+  position: relative;
+  --corner-tl: 0;
+  --corner-tr: 0;
+  --corner-bl: 0;
+  --corner-br: 0;
+}
+:is(.liquid-corners, .liquid-corners-top, .liquid-corners-bottom,
+.liquid-corner-top-left, .liquid-corner-top-right,
+.liquid-corner-bottom-left, .liquid-corner-bottom-right)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle 4.5rem at 0 0, rgba(255, 255, 255, var(--corner-tl, 0)) 0%, transparent 100%), radial-gradient(circle 4.5rem at 100% 0, rgba(255, 255, 255, var(--corner-tr, 0)) 0%, transparent 100%), radial-gradient(circle 4.5rem at 0 100%, rgba(255, 255, 255, var(--corner-bl, 0)) 0%, transparent 100%), radial-gradient(circle 4.5rem at 100% 100%, rgba(255, 255, 255, var(--corner-br, 0)) 0%, transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.liquid-corners:not(:is(.liquid-corner-top-left, .liquid-corner-top-right,
+.liquid-corner-bottom-left, .liquid-corner-bottom-right)) {
+  --corner-tl: 0.16;
+  --corner-tr: 0.16;
+  --corner-bl: 0.16;
+  --corner-br: 0.16;
+}
+
+.liquid-corners-top:not(:is(.liquid-corner-top-left, .liquid-corner-top-right,
+.liquid-corner-bottom-left, .liquid-corner-bottom-right)) {
+  --corner-tl: 0.16;
+  --corner-tr: 0.16;
+}
+
+.liquid-corners-bottom:not(:is(.liquid-corner-top-left, .liquid-corner-top-right,
+.liquid-corner-bottom-left, .liquid-corner-bottom-right)) {
+  --corner-bl: 0.16;
+  --corner-br: 0.16;
+}
+
+.liquid-corner-top-left {
+  --corner-tl: 0.16;
+}
+
+.liquid-corner-top-right {
+  --corner-tr: 0.16;
+}
+
+.liquid-corner-bottom-left {
+  --corner-bl: 0.16;
+}
+
+.liquid-corner-bottom-right {
+  --corner-br: 0.16;
+}
+
+.liquid-full {
+  --liquid-line-o: 0;
+  --liquid-shine:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.liquid-shadow {
+  --liquid-drop: 0 20px 40px -12px rgba(0, 0, 0, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.2);
+}
+
+.liquid-glow {
+  --liquid-glow-rgb: var(--bs-primary-rgb);
+  --liquid-glow-opacity: 0.24;
+  --liquid-glow-w: 95%;
+  --liquid-glow-h: 85%;
+  --liquid-glow-pos: 100% 0%;
+  background-image: radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at var(--liquid-glow-pos), rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), var(--liquid-gradient) !important;
+}
+
+.liquid-glow-primary {
+  --liquid-glow-rgb: var(--bs-primary-rgb);
+}
+
+.liquid-glow-secondary {
+  --liquid-glow-rgb: var(--bs-secondary-rgb);
+}
+
+.liquid-glow-success {
+  --liquid-glow-rgb: var(--bs-success-rgb);
+}
+
+.liquid-glow-danger {
+  --liquid-glow-rgb: var(--bs-danger-rgb);
+}
+
+.liquid-glow-warning {
+  --liquid-glow-rgb: var(--bs-warning-rgb);
+}
+
+.liquid-glow-info {
+  --liquid-glow-rgb: var(--bs-info-rgb);
+}
+
+.liquid-glow-white {
+  --liquid-glow-rgb: 255, 255, 255;
+}
+
+.liquid-glow-top-right {
+  --liquid-glow-pos: 100% 0%;
+}
+
+.liquid-glow-top-left {
+  --liquid-glow-pos: 0% 0%;
+}
+
+.liquid-glow-bottom-right {
+  --liquid-glow-pos: 100% 100%;
+}
+
+.liquid-glow-bottom-left {
+  --liquid-glow-pos: 0% 100%;
+}
+
+.liquid-glow-top {
+  --liquid-glow-pos: 50% 0%;
+}
+
+.liquid-glow-bottom {
+  --liquid-glow-pos: 50% 100%;
+}
+
+.liquid-glow-left {
+  --liquid-glow-pos: 0% 50%;
+}
+
+.liquid-glow-right {
+  --liquid-glow-pos: 100% 50%;
+}
+
+.liquid-glow-center {
+  --liquid-glow-pos: 50% 50%;
+}
+
+.liquid-glow-center-left {
+  --liquid-glow-pos: 25% 50%;
+}
+
+.liquid-glow-center-right {
+  --liquid-glow-pos: 75% 50%;
+}
+
+.liquid-glow-sides {
+  --liquid-glow-w: 55%;
+  --liquid-glow-h: 90%;
+  background-image: radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 0% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 100% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), var(--liquid-gradient) !important;
+}
+
+.liquid-glow-top-left.liquid-glow-top-right {
+  background-image: radial-gradient(ellipse calc(var(--liquid-glow-w) * 0.6) var(--liquid-glow-h) at 0% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse calc(var(--liquid-glow-w) * 0.6) var(--liquid-glow-h) at 100% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), var(--liquid-gradient) !important;
+}
+
+.liquid-glow-top-left.liquid-glow-top-right.liquid-glow-top {
+  background-image: radial-gradient(ellipse calc(var(--liquid-glow-w) * 0.6) var(--liquid-glow-h) at 0% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse calc(var(--liquid-glow-w) * 0.6) var(--liquid-glow-h) at 50% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse calc(var(--liquid-glow-w) * 0.6) var(--liquid-glow-h) at 100% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-opacity)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-opacity) * 0.125)) 62%, transparent 85%), var(--liquid-gradient) !important;
+}
+
+.liquid-glow-center,
+.liquid-glow-center-left,
+.liquid-glow-center-right {
+  --liquid-glow-w: 70%;
+  --liquid-glow-h: 105%;
+  --liquid-glow-opacity: 0.3;
+}
+
+.liquid-glow-sm {
+  --liquid-glow-w: 60%;
+  --liquid-glow-h: 55%;
+}
+
+.liquid-glow-lg {
+  --liquid-glow-w: 140%;
+  --liquid-glow-h: 120%;
+}
+
+.liquid-glow-xl {
+  --liquid-glow-w: 200%;
+  --liquid-glow-h: 180%;
+}
+
+.liquid-glow-soft {
+  --liquid-glow-opacity: 0.14;
+}
+
+.liquid-glow-strong {
+  --liquid-glow-opacity: 0.38;
+}
+
+.liquid-glass {
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+
+.modal {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  cursor: alias;
+}
+
+.modal.fade .modal-dialog {
+  transform: scale(0.8);
+  transition: transform 0.3s ease-out;
+}
+
+.modal.fade.show .modal-dialog {
+  transform: scale(1);
+}
+
+.modal-header,
+.modal-footer {
+  border: none !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.liquid-glow {
+  --liquid-glow-top-right-alpha: 0;
+  --liquid-glow-top-left-alpha: 0;
+  --liquid-glow-bottom-right-alpha: 0;
+  --liquid-glow-bottom-left-alpha: 0;
+  --liquid-glow-top-alpha: 0;
+  --liquid-glow-bottom-alpha: 0;
+  --liquid-glow-left-alpha: 0;
+  --liquid-glow-right-alpha: 0;
+  --liquid-glow-center-alpha: 0;
+  --liquid-glow-center-left-alpha: 0;
+  --liquid-glow-center-right-alpha: 0;
+  background-image: radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 100% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-top-right-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-right-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-right-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-right-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 0% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-top-left-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-left-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-left-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-left-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 100% 100%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-bottom-right-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-right-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-right-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-right-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 0% 100%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-bottom-left-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-left-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-left-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-left-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 50% 0%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-top-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-top-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 50% 100%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-bottom-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-bottom-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 0% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-left-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-left-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-left-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-left-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 100% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-right-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-right-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-right-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-right-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 50% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-center-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 25% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-center-left-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-left-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-left-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-left-alpha) * 0.125)) 62%, transparent 85%), radial-gradient(ellipse var(--liquid-glow-w) var(--liquid-glow-h) at 75% 50%, rgba(var(--liquid-glow-rgb), var(--liquid-glow-center-right-alpha)) 0%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-right-alpha) * 0.67)) 20%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-right-alpha) * 0.33)) 42%, rgba(var(--liquid-glow-rgb), calc(var(--liquid-glow-center-right-alpha) * 0.125)) 62%, transparent 85%), var(--liquid-gradient, linear-gradient(transparent, transparent)) !important;
+}
+
+.liquid-glow:not(:is(.liquid-glow-top-right,
+.liquid-glow-top-left,
+.liquid-glow-bottom-right,
+.liquid-glow-bottom-left,
+.liquid-glow-top,
+.liquid-glow-bottom,
+.liquid-glow-left,
+.liquid-glow-right,
+.liquid-glow-center,
+.liquid-glow-center-left,
+.liquid-glow-center-right)) {
+  --liquid-glow-top-right-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-top-right {
+  --liquid-glow-top-right-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-top-left {
+  --liquid-glow-top-left-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-bottom-right {
+  --liquid-glow-bottom-right-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-bottom-left {
+  --liquid-glow-bottom-left-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-top {
+  --liquid-glow-top-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-bottom {
+  --liquid-glow-bottom-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-left {
+  --liquid-glow-left-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-right {
+  --liquid-glow-right-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-center {
+  --liquid-glow-center-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-center-left {
+  --liquid-glow-center-left-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-center-right {
+  --liquid-glow-center-right-alpha: var(--liquid-glow-opacity);
+}
+
+.liquid-glow.liquid-glow-sides {
+  --liquid-glow-w: 55%;
+  --liquid-glow-h: 90%;
+  --liquid-glow-left-alpha: var(--liquid-glow-opacity);
+  --liquid-glow-right-alpha: var(--liquid-glow-opacity);
+}
+
+.btn.liquid, .btn.liquid-glow {
+  --liquid-effective-radius: var(--bs-btn-border-radius, var(--bs-border-radius));
+}
+
+.modal-content.liquid, .modal-content.liquid-glow {
+  --liquid-effective-radius: var(--bs-modal-border-radius, var(--bs-border-radius));
+}

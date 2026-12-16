@@ -1,0 +1,20 @@
+/* Estado normal de todos los inputs, selects y textareas */
+
+.form-control, .form-select, input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], input[type="url"], input[type="tel"], textarea, select {
+  border-color: #2c2c30;
+  background-color: #19191B;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+}
+
+/* Estado al seleccionar: solo borde iluminado y sin sombra */
+
+.form-control:focus, .form-select:focus, input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, input[type="number"]:focus, input[type="search"]:focus, input[type="url"]:focus, input[type="tel"]:focus, textarea:focus, select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: none;
+  outline: none;
+  background-color: #19191B;
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+}
+

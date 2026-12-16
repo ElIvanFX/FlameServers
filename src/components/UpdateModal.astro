@@ -1,6 +1,7 @@
-<div id="update-modal" class="update-modal" aria-hidden="true">
+<div id="update-modal" class="update-modal" aria-hidden="true" inert>
   <div class="update-modal__backdrop" data-close="1"></div>
-  <div class="update-modal__card" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+  <section class="update-modal__card" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+    <div class="update-modal__icon" aria-hidden="true">↻</div>
     <p class="update-modal__eyebrow">Actualización disponible</p>
     <h2 id="update-modal-title">Nueva versión lista</h2>
     <p id="update-modal-version" class="update-modal__version"></p>
@@ -8,12 +9,12 @@
     <div class="update-modal__progress" id="update-modal-progress-wrap">
       <div class="update-modal__progress-bar" id="update-modal-progress"></div>
     </div>
-    <p id="update-modal-status" class="update-modal__status"></p>
+    <p id="update-modal-status" class="update-modal__status" aria-live="polite"></p>
     <div class="update-modal__actions">
       <button id="update-modal-later" class="btn btn--ghost" type="button">Más tarde</button>
       <button id="update-modal-install" class="btn btn--primary" type="button">Actualizar ahora</button>
     </div>
-  </div>
+  </section>
 </div>
 
 <script>
@@ -32,19 +33,28 @@
   const isTauri = () => '__TAURI_INTERNALS__' in window;
 
   function show() {
-    modal?.classList.add('is-open');
-    modal?.setAttribute('aria-hidden', 'false');
+    if (!modal) return;
+    modal.classList.remove('is-closing');
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
   }
+
   function hide() {
-    modal?.classList.remove('is-open');
-    modal?.setAttribute('aria-hidden', 'true');
+    if (!modal || !modal.classList.contains('is-open') || modal.classList.contains('is-closing')) return;
+    modal.classList.add('is-closing');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
+    window.setTimeout(() => modal.classList.remove('is-open', 'is-closing'), 190);
   }
-  function setStatus(msg: string) {
-    if (statusEl) statusEl.textContent = msg;
+
+  function setStatus(message: string) {
+    if (statusEl) statusEl.textContent = message;
   }
 
   async function initUpdateCheck() {
     if (!isTauri() || !modal) return;
+
     try {
       const update = await check();
       if (!update) return;
@@ -55,13 +65,17 @@
 
       laterBtn?.addEventListener('click', hide);
       modal.querySelector('[data-close]')?.addEventListener('click', hide);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') hide();
+      });
 
       installBtn?.addEventListener('click', async () => {
         if (!installBtn) return;
         installBtn.disabled = true;
-        laterBtn && (laterBtn.disabled = true);
-        setStatus('Descargando actualización...');
+        if (laterBtn) laterBtn.disabled = true;
+        setStatus('Preparando la actualización…');
         if (progressWrap) progressWrap.style.display = 'block';
+
         try {
           let downloaded = 0;
           let contentLength = 0;
@@ -69,110 +83,180 @@
             switch (event.event) {
               case 'Started':
                 contentLength = event.data.contentLength ?? 0;
-                setStatus('Descargando...');
+                setStatus('Descargando…');
                 break;
               case 'Progress':
                 downloaded += event.data.chunkLength;
                 if (contentLength > 0 && progressBar) {
-                  const pct = Math.min(100, Math.round((downloaded / contentLength) * 100));
-                  progressBar.style.width = `${pct}%`;
-                  setStatus(`Descargando... ${pct}%`);
+                  const percent = Math.min(100, Math.round((downloaded / contentLength) * 100));
+                  progressBar.style.width = `${percent}%`;
+                  setStatus(`Descargando… ${percent}%`);
                 }
                 break;
               case 'Finished':
                 if (progressBar) progressBar.style.width = '100%';
-                setStatus('Instalando y reiniciando...');
+                setStatus('Instalando y reiniciando…');
                 break;
             }
           });
           await relaunch();
-        } catch (err) {
-          console.error('Update failed', err);
+        } catch (error) {
+          console.error('Update failed', error);
           setStatus('Error al actualizar. Inténtalo más tarde.');
           installBtn.disabled = false;
           if (laterBtn) laterBtn.disabled = false;
         }
       });
-    } catch (err) {
-      console.warn('Update check skipped:', err);
+    } catch (error) {
+      console.warn('Update check skipped:', error);
     }
   }
 
-  initUpdateCheck();
+  void initUpdateCheck();
 </script>
 
 <style>
   .update-modal {
-    display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 20px;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s linear 180ms;
   }
-  .update-modal.is-open { display: grid; place-items: center; }
+
+  .update-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 180ms ease, visibility 0s;
+  }
+
+  .update-modal.is-closing {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s linear 180ms;
+  }
+
   .update-modal__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(10, 10, 14, 0.6);
-    backdrop-filter: blur(4px);
+    background: rgb(0 0 0 / 68%);
+    backdrop-filter: blur(3px);
   }
+
   .update-modal__card {
     position: relative;
-    width: min(480px, calc(100vw - 2rem));
-    background: #17171c;
-    color: #f4f4f5;
-    border: 1px solid #2a2a33;
-    border-radius: 16px;
-    padding: 28px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    width: min(440px, 100%);
+    box-sizing: border-box;
+    padding: 25px;
+    color: #dedede;
+    background: linear-gradient(145deg, #202020, #181818);
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    box-shadow: 0 18px 55px rgb(0 0 0 / 66%);
+    transform: translateY(9px) scale(.975);
+    transition: transform 180ms cubic-bezier(.2, .8, .2, 1);
   }
+
+  .update-modal.is-open:not(.is-closing) .update-modal__card { transform: translateY(0) scale(1); }
+
+  .update-modal__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 18px;
+    border: 1px solid #71402f;
+    border-radius: 6px;
+    color: #f08a5a;
+    background: #35231e;
+    font-size: 20px;
+  }
+
   .update-modal__eyebrow {
-    margin: 0 0 8px;
-    font-size: 12px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #fb923c;
+    margin: 0 0 7px;
+    color: #ed8051;
+    font-size: 10px;
     font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
   }
-  .update-modal__card h2 { margin: 0 0 8px; font-size: 22px; }
-  .update-modal__version { margin: 0 0 10px; color: #d4d4d8; font-size: 14px; }
+
+  .update-modal__card h2 {
+    margin: 0 0 8px;
+    color: #f1f1f1;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+
+  .update-modal__version {
+    display: inline-flex;
+    margin: 0 0 13px;
+    padding: 5px 8px;
+    border: 1px solid #383838;
+    border-radius: 4px;
+    color: #c7c7c7;
+    background: #292929;
+    font-size: 12px;
+  }
+
   .update-modal__notes {
-    margin: 0 0 18px;
-    color: #a1a1aa;
-    font-size: 14px;
-    line-height: 1.5;
     max-height: 140px;
+    margin: 0 0 18px;
     overflow: auto;
+    color: #a9a9a9;
+    font-size: 13px;
+    line-height: 1.55;
     white-space: pre-wrap;
   }
+
   .update-modal__progress {
     display: none;
-    height: 8px;
-    background: #2a2a33;
-    border-radius: 999px;
+    height: 6px;
+    margin-bottom: 12px;
     overflow: hidden;
-    margin-bottom: 10px;
+    border-radius: 999px;
+    background: #353535;
   }
+
   .update-modal__progress-bar {
-    height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #f97316, #fb923c);
-    transition: width .15s ease;
+    height: 100%;
+    background: linear-gradient(90deg, #df6038, #f28a55);
+    transition: width 150ms ease;
   }
-  .update-modal__status { min-height: 1.2em; margin: 0 0 16px; font-size: 13px; color: #a1a1aa; }
-  .update-modal__actions { display: flex; gap: 10px; justify-content: flex-end; }
-  .btn {
+
+  .update-modal__status { min-height: 1.2em; margin: 0 0 16px; color: #9d9d9d; font-size: 12px; }
+  .update-modal__actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 13px; border-top: 1px solid #353535; }
+
+  .update-modal .btn {
     appearance: none;
-    border: 0;
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 600;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
   }
-  .btn:disabled { opacity: .6; cursor: default; }
-  .btn--ghost { background: transparent; color: #e4e4e7; border: 1px solid #3f3f46; }
-  .btn--ghost:hover:not(:disabled) { background: #27272a; }
-  .btn--primary { background: #f97316; color: #18181b; }
-  .btn--primary:hover:not(:disabled) { background: #fb923c; }
+
+  .update-modal .btn:disabled { opacity: .55; cursor: default; }
+  .update-modal .btn--ghost { border-color: #414141; color: #c5c5c5; background: #242424; }
+  .update-modal .btn--ghost:hover:not(:disabled) { border-color: #505050; color: #fff; background: #353535; }
+  .update-modal .btn--primary { border-color: #d1613e; color: #fff; background: #bd4d2e; }
+  .update-modal .btn--primary:hover:not(:disabled) { border-color: #e47550; background: #d05b38; }
+  .update-modal .btn:active:not(:disabled) { transform: translateY(1px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .update-modal, .update-modal__card, .update-modal .btn { transition-duration: 1ms; }
+  }
 </style>
